@@ -115,6 +115,7 @@ markdown_lint:
 build_wheel:
   stage: package
   script:
+    - pip install build
     - python3 -m build
   artifacts:
     paths:
