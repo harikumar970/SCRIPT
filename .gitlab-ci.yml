@@ -106,8 +106,8 @@ markdown_lint:
   image: node:18-alpine
   before_script: []
   script:
-    - npm install -g markdownlint-cli
-    - markdownlint '**/*.md' --ignore node_modules
+    - npm install markdownlint-cli
+    - npx markdownlint-cli '**/*.md' --ignore node_modules
 
 # ==============================================================================
 # Package
