@@ -66,23 +66,7 @@ ruff_lint:
     - ruff check .
   allow_failure: false
 
-flake8:
-  stage: lint
-  script:
-    - flake8 .
-  allow_failure: false
 
-pylint:
-  stage: lint
-  script:
-    - pylint **/*.py
-  allow_failure: true
-
-vulture:
-  stage: lint
-  script:
-    - vulture . --min-confidence 80
-  allow_failure: true
 
 # ==============================================================================
 # Type Checking

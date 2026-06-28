@@ -27,9 +27,7 @@ dev = [
     "black>=23.0.0",
     "mypy>=1.0.0",
     "bandit>=1.7.5",
-    "flake8>=6.0.0",
-    "pylint>=3.0.0",
-    "vulture>=2.7",
+
     "pyupgrade>=3.10.0",
     "pre-commit>=3.3.0",
     "pip-audit>=2.6.0"
@@ -94,15 +92,4 @@ exclude = ["tests*", "uploads*", "spdd*"]
 exclude_dirs = ["tests", "venv", ".venv"]
 skips = ["B101"] # Skip assert checks for now
 
-[tool.pylint.master]
-ignore=["tests", "venv", ".venv"]
 
-[tool.pylint.messages_control]
-disable = [
-    "C0114", # missing-module-docstring
-    "C0115", # missing-class-docstring
-    "C0116", # missing-function-docstring
-    "R0903", # too-few-public-methods
-    "W0511", # fixme
-    "C0301", # line-too-long
-]
