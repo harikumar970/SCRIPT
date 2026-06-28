@@ -1,28 +1,23 @@
+# Title
+
 You are an experienced software engineer participating in a hackathon.
 
-Your task is to build an OFFLINE-FIRST, CPU-OPTIMIZED AI application that converts unstructured data into structured JSON and stores it locally.
+Your task is to build an OFFLINE-FIRST, CPU-OPTIMIZED AI application that
+converts unstructured data into structured JSON and stores it locally.
 
 The application MUST follow the hackathon requirements below.
 
-==================================================
-HACKATHON OBJECTIVE
-==================================================
+## Build a local AI pipeline that accepts unstructured input and transforms it into
 
-Build a local AI pipeline that accepts unstructured input and transforms it into structured, actionable data.
+structured, actionable data.
 
 The entire pipeline must work WITHOUT INTERNET.
 
-No cloud inference.
-No external APIs.
-No OpenAI.
-No Anthropic.
-No Gemini APIs.
+No cloud inference. No external APIs. No OpenAI. No Anthropic. No Gemini APIs.
 
 Every AI operation must execute locally on the user's machine.
 
-==================================================
-PROJECT SCOPE
-==================================================
+## 2
 
 For the MVP, choose ONE input modality.
 
@@ -32,21 +27,13 @@ PDF + Images
 
 The application should accept:
 
-• PDF files
-• Scanned documents
-• Images
-• Receipts
-• Invoices
+• PDF files • Scanned documents • Images • Receipts • Invoices
 
 Future architecture should make it easy to add:
 
-• Audio
-• Video
-• Text files
+• Audio • Video • Text files
 
-==================================================
-EXPECTED PIPELINE
-==================================================
+## 3
 
 User uploads document/image
 
@@ -78,18 +65,13 @@ Store in SQLite
 
 Allow searching/viewing stored data
 
-==================================================
-TECH STACK
-==================================================
+## 4
 
-Language:
-Python 3.12+
+Language: Python 3.12+
 
-Frontend:
-Streamlit
+Frontend: Streamlit
 
-Local LLM:
-Ollama
+Local LLM: Ollama
 
 Preferred models:
 
@@ -124,9 +106,7 @@ Optional:
 
 FAISS or ChromaDB for semantic search
 
-==================================================
-PROJECT STRUCTURE
-==================================================
+## 5
 
 Use clean architecture.
 
@@ -184,9 +164,7 @@ project/
 
     requirements.txt
 
-==================================================
-INGESTION
-==================================================
+## 6
 
 Support:
 
@@ -204,9 +182,7 @@ Handle scanned PDFs.
 
 Gracefully report unreadable files.
 
-==================================================
-TEXT NORMALIZATION
-==================================================
+## 7
 
 Clean OCR output.
 
@@ -230,9 +206,7 @@ Normalize:
 
 - capitalization
 
-==================================================
-LOCAL AI TRANSFORMATION
-==================================================
+## 8
 
 Use Ollama.
 
@@ -256,12 +230,7 @@ GST: ₹696
 
 Expected output:
 
-{
-    "company":"ABC Electronics",
-    "date":"2026-06-12",
-    "total":4560,
-    "gst":696
-}
+{ "company":"ABC Electronics", "date":"2026-06-12", "total":4560, "gst":696 }
 
 Never return markdown.
 
@@ -269,9 +238,7 @@ Never return explanations.
 
 Return JSON only.
 
-==================================================
-JSON VALIDATION
-==================================================
+## 9
 
 Validate generated JSON.
 
@@ -283,9 +250,7 @@ If still invalid:
 
 Display a useful error message.
 
-==================================================
-DATABASE
-==================================================
+## 10
 
 Store extracted JSON in SQLite.
 
@@ -305,9 +270,7 @@ created_at
 
 Allow viewing previously processed documents.
 
-==================================================
-STREAMLIT UI
-==================================================
+## 11
 
 The UI should contain:
 
@@ -329,21 +292,18 @@ Status/progress indicator
 
 Error messages
 
-==================================================
-OFFLINE REQUIREMENTS
-==================================================
+## 12
 
 The application MUST run without internet.
 
 Everything should execute locally.
 
-The only requirement should be that the local model has already been pulled via Ollama.
+The only requirement should be that the local model has already been pulled via
+Ollama.
 
 No online services.
 
-==================================================
-CPU OPTIMIZATION
-==================================================
+## 13
 
 Optimize for CPU.
 
@@ -357,9 +317,7 @@ Avoid duplicate OCR.
 
 Use quantized GGUF models when possible.
 
-==================================================
-ERROR HANDLING
-==================================================
+## 14
 
 Gracefully handle:
 
@@ -379,9 +337,7 @@ Display meaningful messages.
 
 Never crash.
 
-==================================================
-CACHING
-==================================================
+## 15
 
 Avoid reprocessing identical files.
 
@@ -391,9 +347,7 @@ If file already exists:
 
 Load cached result.
 
-==================================================
-LOGGING
-==================================================
+## 16
 
 Maintain logs for:
 
@@ -407,9 +361,7 @@ Errors
 
 Processing time
 
-==================================================
-NON-FUNCTIONAL REQUIREMENTS
-==================================================
+## 17
 
 Code should be:
 
@@ -427,9 +379,7 @@ Reusable
 
 Avoid monolithic files.
 
-==================================================
-DELIVERABLES
-==================================================
+## 18
 
 Produce:
 
@@ -453,9 +403,7 @@ Example documents
 
 Sample outputs
 
-==================================================
-BONUS FEATURES
-==================================================
+## 19
 
 If time permits, implement:
 
@@ -471,9 +419,7 @@ Dark mode
 
 Batch document processing
 
-==================================================
-CODING STYLE
-==================================================
+## 20
 
 Use modern Python.
 
@@ -489,9 +435,7 @@ Write reusable components.
 
 Add comments only where necessary.
 
-==================================================
-IMPORTANT
-==================================================
+## 21
 
 Think like a senior software architect.
 
@@ -507,4 +451,5 @@ Prioritize:
 
 5. Future extensibility
 
-Generate production-quality code instead of hackathon-quality shortcuts whenever possible.
+Generate production-quality code instead of hackathon-quality shortcuts whenever
+possible.

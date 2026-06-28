@@ -1,13 +1,9 @@
-import os
-import sys
 from dataclasses import replace
 from typing import Any
 
 import streamlit as st
 
-# Ensure imports work regardless of where the script is run from
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
+# Removed sys.path modification
 from ai.ollama_manager import DEFAULT_MODEL, detect_ollama_status
 from database.sqlite import DatabaseManager
 from frontend.search import render_search_section

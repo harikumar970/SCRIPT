@@ -1,6 +1,6 @@
 import re
 
-import fitz  # type: ignore # PyMuPDF
+import fitz  # PyMuPDF
 
 
 class PDFExtractionError(Exception):

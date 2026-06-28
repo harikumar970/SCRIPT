@@ -1,12 +1,9 @@
 import json
-import os
-import sys
 from typing import Any
 
 import ollama
 from pydantic import ValidationError
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from schemas.paper_schema import PaperExtractionSchema
 
 

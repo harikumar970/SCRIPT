@@ -1,3 +1,4 @@
+import contextlib
 import json
 import os
 import sqlite3
@@ -19,9 +20,14 @@ class DatabaseManager:
         self.db_path = db_path
         self.initialize_schema()
 
-    def get_connection(self) -> sqlite3.Connection:
-        """Get a connection to the SQLite database."""
-        return sqlite3.connect(self.db_path)
+    @contextlib.contextmanager
+    def get_connection(self):
+        """Get a connection to the SQLite database and ensure it closes automatically."""
+        conn = sqlite3.connect(self.db_path)
+        try:
+            yield conn
+        finally:
+            conn.close()
 
     def initialize_schema(self) -> None:
         """Initialize the database schema if it doesn't exist."""
@@ -30,7 +36,8 @@ class DatabaseManager:
                 cursor = conn.cursor()
 
                 # Create Papers table
-                cursor.execute("""
+                cursor.execute(
+                    """
                     CREATE TABLE IF NOT EXISTS Papers (
                         id TEXT PRIMARY KEY,
                         title TEXT,
@@ -41,7 +48,8 @@ class DatabaseManager:
                         jsonContent TEXT,
                         createdAt TEXT
                     )
-                """)
+                """
+                )
 
                 # Migrations
                 cursor.execute("PRAGMA table_info(Papers)")
@@ -225,7 +233,7 @@ class DatabaseManager:
             with self.get_connection() as conn:
                 cursor = conn.cursor()
                 cursor.execute(
-                    f"UPDATE Papers SET {flag_name} = ? WHERE id = ?",
+                    f"UPDATE Papers SET {flag_name} = ? WHERE id = ?",  # nosec B608
                     (1 if enabled else 0, paper_id),
                 )
                 conn.commit()
@@ -286,15 +294,15 @@ class DatabaseManager:
                         algorithms.add(str(row[2]).strip().lower())
                     if row[3]:
                         datasets.add(str(row[3]).strip().lower())
-                    stats["Favorites"] += int(row[4] or 0)
-                    stats["Pinned"] += int(row[5] or 0)
+                    stats["Favorites"] = int(str(stats.get("Favorites", 0))) + int(str(row[4] or 0))
+                    stats["Pinned"] = int(str(stats.get("Pinned", 0))) + int(str(row[5] or 0))
 
                 stats["Authors"] = len(authors)
                 stats["Domains"] = len(domains)
                 stats["Algorithms"] = len(algorithms)
                 stats["Datasets"] = len(datasets)
-                completed = stats.get("COMPLETED", 0)
-                failed = stats.get("FAILED", 0)
+                completed = int(str(stats.get("COMPLETED", 0)))
+                failed = int(str(stats.get("FAILED", 0)))
                 finished = completed + failed
                 stats["Success Rate"] = (
                     f"{round((completed / finished) * 100)}%" if finished else "0%"
@@ -335,7 +343,12 @@ class DatabaseManager:
     def get_filter_options(self) -> dict[str, list[str]]:
         """Return completed-paper filter values for the search dashboard."""
 
-        options = {"domains": [], "years": [], "algorithms": [], "datasets": []}
+        options: dict[str, list[str]] = {
+            "domains": [],
+            "years": [],
+            "algorithms": [],
+            "datasets": [],
+        }
         try:
             with self.get_connection() as conn:
                 cursor = conn.cursor()
@@ -345,14 +358,16 @@ class DatabaseManager:
                     ("algorithms", "algorithm"),
                     ("datasets", "dataset"),
                 ):
-                    cursor.execute(f"""
+                    cursor.execute(
+                        f"""
                         SELECT DISTINCT {column}
                         FROM Papers
                         WHERE UPPER(status) = 'COMPLETED'
                           AND {column} IS NOT NULL
                           AND TRIM({column}) != ''
                         ORDER BY {column}
-                        """)
+                        """  # nosec B608
+                    )
                     options[key] = [str(row[0]) for row in cursor.fetchall()]
         except sqlite3.Error as e:
             raise DatabaseError(f"Failed to fetch filter options: {e}") from e
@@ -414,7 +429,7 @@ class DatabaseManager:
                         (title LIKE ?) DESC,
                         (filename LIKE ?) DESC,
                         {order_by}
-                """,
+                """,  # nosec B608
                     params,
                 )
 

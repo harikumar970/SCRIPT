@@ -1,20 +1,29 @@
+# Title
+
 Project Name
 
 PaperLens (or) ResearchIQ Offline (or) PaperStruct AI
 
-An offline AI-powered research paper analyzer that extracts structured knowledge from academic papers and builds a searchable local knowledge base.
+An offline AI-powered research paper analyzer that extracts structured knowledge
+from academic papers and builds a searchable local knowledge base.
 
 Problem Statement
 
-Researchers and students spend significant time reading lengthy research papers to identify key information such as objectives, methodology, datasets, results, limitations, and future work.
+Researchers and students spend significant time reading lengthy research papers
+to identify key information such as objectives, methodology, datasets, results,
+limitations, and future work.
 
-Most existing AI assistants require an internet connection and upload sensitive research documents to cloud services, making them unsuitable for confidential or offline environments.
+Most existing AI assistants require an internet connection and upload sensitive
+research documents to cloud services, making them unsuitable for confidential or
+offline environments.
 
-This project provides an offline-first, CPU-optimized solution that transforms research papers into structured, searchable data entirely on the user's device.
+This project provides an offline-first, CPU-optimized solution that transforms
+research papers into structured, searchable data entirely on the user's device.
 
 Objective
 
-Convert an unstructured research paper (PDF) into structured information using only local AI.
+Convert an unstructured research paper (PDF) into structured information using
+only local AI.
 
 Instead of this:
 
@@ -22,61 +31,24 @@ Instead of this:
 
 You get:
 
-Title
-Authors
-Abstract
-Keywords
-Problem Statement
-Methodology
-Dataset Used
-Algorithms
-Results
-Limitations
-Future Work
-References
+Title Authors Abstract Keywords Problem Statement Methodology Dataset Used
+Algorithms Results Limitations Future Work References
 
 Everything stored locally.
 
-High-Level Workflow
-                PDF Upload
-                     │
-                     ▼
-          Extract PDF Text
-                     │
-                     ▼
-          Clean & Normalize Text
-                     │
-                     ▼
-       Local Small Language Model
-                     │
-                     ▼
-          Structured JSON Output
-                     │
-          ┌──────────┴──────────┐
-          ▼                     ▼
-      SQLite Database       Search Index
-          │                     │
-          └──────────┬──────────┘
-                     ▼
-             Streamlit Dashboard
-Input
+High-Level Workflow PDF Upload │ ▼ Extract PDF Text │ ▼ Clean & Normalize Text │
+▼ Local Small Language Model │ ▼ Structured JSON Output │
+┌──────────┴──────────┐ ▼ ▼ SQLite Database Search Index │ │
+└──────────┬──────────┘ ▼ Streamlit Dashboard Input
 
 Supported
 
-Research Paper PDF
-Conference Paper
-IEEE papers
-Springer papers
-ACM papers
-arXiv PDFs
+Research Paper PDF Conference Paper IEEE papers Springer papers ACM papers arXiv
+PDFs
 
 Future
 
-DOCX
-Scanned PDFs
-Images
-Processing Pipeline
-Step 1
+DOCX Scanned PDFs Images Processing Pipeline Step 1
 
 Upload PDF
 
@@ -94,12 +66,7 @@ Normalize
 
 Remove
 
-headers
-footers
-page numbers
-repeated spaces
-broken lines
-Step 3
+headers footers page numbers repeated spaces broken lines Step 3
 
 Chunk the paper
 
@@ -161,8 +128,7 @@ Limitations
 
 Future Work
 
-References
-Step 5
+References Step 5
 
 Validate JSON
 
@@ -182,59 +148,37 @@ JSON Schema
 
 Example
 
-{
-  "paper_id": "001",
+{ "paper_id": "001",
 
-  "title": "Attention Is All You Need",
+"title": "Attention Is All You Need",
 
-  "authors": [
-    "Ashish Vaswani",
-    "Noam Shazeer"
-  ],
+"authors": [ "Ashish Vaswani", "Noam Shazeer" ],
 
-  "institution": [
-    "Google Brain"
-  ],
+"institution": [ "Google Brain" ],
 
-  "publication_year": 2017,
+"publication_year": 2017,
 
-  "domain": "Natural Language Processing",
+"domain": "Natural Language Processing",
 
-  "keywords": [
-    "Transformer",
-    "Attention",
-    "Neural Networks"
-  ],
+"keywords": [ "Transformer", "Attention", "Neural Networks" ],
 
-  "problem_statement":
-    "Sequence modeling using recurrence is inefficient.",
+"problem_statement": "Sequence modeling using recurrence is inefficient.",
 
-  "methodology":
-    "Transformer architecture",
+"methodology": "Transformer architecture",
 
-  "datasets":[
-      "WMT14 English-German"
-  ],
+"datasets":[ "WMT14 English-German" ],
 
-  "algorithms":[
-      "Transformer"
-  ],
+"algorithms":[ "Transformer" ],
 
-  "evaluation_metrics":[
-      "BLEU"
-  ],
+"evaluation_metrics":[ "BLEU" ],
 
-  "results":"State-of-the-art translation accuracy",
+"results":"State-of-the-art translation accuracy",
 
-  "limitations":"Requires large datasets",
+"limitations":"Requires large datasets",
 
-  "future_work":"Scaling Transformer models",
+"future_work":"Scaling Transformer models",
 
-  "summary":"Introduced attention-only architecture."
-}
-SQLite Tables
-Papers
-id
+"summary":"Introduced attention-only architecture." } SQLite Tables Papers id
 
 title
 
@@ -248,22 +192,13 @@ summary
 
 json
 
-created_at
-Keywords
-paper_id
+created_at Keywords paper_id
 
-keyword
-Datasets
-paper_id
+keyword Datasets paper_id
 
-dataset
-Algorithms
-paper_id
+dataset Algorithms paper_id
 
-algorithm
-UI
-Dashboard
-Upload Paper
+algorithm UI Dashboard Upload Paper
 
 ────────────
 
@@ -287,9 +222,7 @@ Future Work
 
 ────────────
 
-Save
-History
-Previously Uploaded Papers
+Save History Previously Uploaded Papers
 
 Search
 
@@ -299,8 +232,7 @@ Sort
 
 Open
 
-Delete
-Search
+Delete Search
 
 Search by
 
@@ -314,9 +246,7 @@ Algorithm
 
 Dataset
 
-Domain
-Nice Features
-Paper Comparison
+Domain Nice Features Paper Comparison
 
 Upload
 
@@ -334,9 +264,7 @@ Different methodology
 
 Different datasets
 
-Performance comparison
-Knowledge Graph
-Transformer
+Performance comparison Knowledge Graph Transformer
 
 ↓
 
@@ -352,8 +280,7 @@ Paper B
 
 ↓
 
-Paper C
-Local Chat
+Paper C Local Chat
 
 Ask
 
@@ -375,9 +302,7 @@ JSON
 
 CSV
 
-Markdown Summary
-Folder Structure
-paperlens/
+Markdown Summary Folder Structure paperlens/
 
 │
 
@@ -385,53 +310,53 @@ paperlens/
 
 ├── frontend/
 
-│      dashboard.py
+│ dashboard.py
 
-│      upload.py
+│ upload.py
 
-│      search.py
+│ search.py
 
-│      history.py
+│ history.py
 
 │
 
 ├── ingestion/
 
-│      pdf_reader.py
+│ pdf_reader.py
 
-│      parser.py
+│ parser.py
 
 │
 
 ├── processing/
 
-│      cleaner.py
+│ cleaner.py
 
-│      chunker.py
+│ chunker.py
 
 │
 
 ├── ai/
 
-│      prompt.py
+│ prompt.py
 
-│      extractor.py
+│ extractor.py
 
-│      validator.py
+│ validator.py
 
 │
 
 ├── database/
 
-│      sqlite.py
+│ sqlite.py
 
-│      models.py
+│ models.py
 
 │
 
 ├── schemas/
 
-│      paper_schema.py
+│ paper_schema.py
 
 │
 
@@ -443,24 +368,16 @@ paperlens/
 
 │
 
-└── tests/
-Tech Stack
-Component	Tool
-Frontend	Streamlit
-PDF Parsing	PyMuPDF
-OCR (optional)	EasyOCR
-Local LLM	Ollama
-Model	Qwen2.5:3B / Phi-3 Mini
-Database	SQLite
-Semantic Search (optional)	FAISS
-Language	Python
-Deployment	Local / Docker
-Why This Fits the Hackathon
-Hackathon Requirement	Solution
-Offline-first	All processing runs locally; no internet required after setup.
-CPU-first	Uses lightweight quantized local models (e.g., Qwen2.5:3B or Phi-3 Mini) through Ollama.
-Unstructured → Structured	Converts PDF text into a well-defined JSON schema.
-Local Storage	Persists extracted data in SQLite (and optionally FAISS for semantic search).
-Resource Efficiency	Chunk-based processing avoids loading entire documents into the model at once.
-Data Schema Alignment	Consistent JSON schema for every processed paper.
-Extensibility	Can later support scanned PDFs (OCR), audio lectures (Whisper.cpp), or research presentations without redesigning the architecture.
+└── tests/ Tech Stack Component Tool Frontend Streamlit PDF Parsing PyMuPDF OCR
+(optional) EasyOCR Local LLM Ollama Model Qwen2.5:3B / Phi-3 Mini Database
+SQLite Semantic Search (optional) FAISS Language Python Deployment Local /
+Docker Why This Fits the Hackathon Hackathon Requirement Solution Offline-first
+All processing runs locally; no internet required after setup. CPU-first Uses
+lightweight quantized local models (e.g., Qwen2.5:3B or Phi-3 Mini) through
+Ollama. Unstructured → Structured Converts PDF text into a well-defined JSON
+schema. Local Storage Persists extracted data in SQLite (and optionally FAISS
+for semantic search). Resource Efficiency Chunk-based processing avoids loading
+entire documents into the model at once. Data Schema Alignment Consistent JSON
+schema for every processed paper. Extensibility Can later support scanned PDFs
+(OCR), audio lectures (Whisper.cpp), or research presentations without
+redesigning the architecture.

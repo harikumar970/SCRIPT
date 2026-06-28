@@ -1,23 +1,31 @@
 # SPDD Analysis: PaperLens Offline
 
 ## Original Business Requirement
+
 Project Name
 
 PaperLens (or) ResearchIQ Offline (or) PaperStruct AI
 
-An offline AI-powered research paper analyzer that extracts structured knowledge from academic papers and builds a searchable local knowledge base.
+An offline AI-powered research paper analyzer that extracts structured knowledge
+from academic papers and builds a searchable local knowledge base.
 
 Problem Statement
 
-Researchers and students spend significant time reading lengthy research papers to identify key information such as objectives, methodology, datasets, results, limitations, and future work.
+Researchers and students spend significant time reading lengthy research papers
+to identify key information such as objectives, methodology, datasets, results,
+limitations, and future work.
 
-Most existing AI assistants require an internet connection and upload sensitive research documents to cloud services, making them unsuitable for confidential or offline environments.
+Most existing AI assistants require an internet connection and upload sensitive
+research documents to cloud services, making them unsuitable for confidential or
+offline environments.
 
-This project provides an offline-first, CPU-optimized solution that transforms research papers into structured, searchable data entirely on the user's device.
+This project provides an offline-first, CPU-optimized solution that transforms
+research papers into structured, searchable data entirely on the user's device.
 
 Objective
 
-Convert an unstructured research paper (PDF) into structured information using only local AI.
+Convert an unstructured research paper (PDF) into structured information using
+only local AI.
 
 Instead of this:
 
@@ -25,61 +33,24 @@ Instead of this:
 
 You get:
 
-Title
-Authors
-Abstract
-Keywords
-Problem Statement
-Methodology
-Dataset Used
-Algorithms
-Results
-Limitations
-Future Work
-References
+Title Authors Abstract Keywords Problem Statement Methodology Dataset Used
+Algorithms Results Limitations Future Work References
 
 Everything stored locally.
 
-High-Level Workflow
-                PDF Upload
-                     │
-                     ▼
-          Extract PDF Text
-                     │
-                     ▼
-          Clean & Normalize Text
-                     │
-                     ▼
-       Local Small Language Model
-                     │
-                     ▼
-          Structured JSON Output
-                     │
-          ┌──────────┴──────────┐
-          ▼                     ▼
-      SQLite Database       Search Index
-          │                     │
-          └──────────┬──────────┘
-                     ▼
-             Streamlit Dashboard
-Input
+High-Level Workflow PDF Upload │ ▼ Extract PDF Text │ ▼ Clean & Normalize Text │
+▼ Local Small Language Model │ ▼ Structured JSON Output │
+┌──────────┴──────────┐ ▼ ▼ SQLite Database Search Index │ │
+└──────────┬──────────┘ ▼ Streamlit Dashboard Input
 
 Supported
 
-Research Paper PDF
-Conference Paper
-IEEE papers
-Springer papers
-ACM papers
-arXiv PDFs
+Research Paper PDF Conference Paper IEEE papers Springer papers ACM papers arXiv
+PDFs
 
 Future
 
-DOCX
-Scanned PDFs
-Images
-Processing Pipeline
-Step 1
+DOCX Scanned PDFs Images Processing Pipeline Step 1
 
 Upload PDF
 
@@ -97,12 +68,7 @@ Normalize
 
 Remove
 
-headers
-footers
-page numbers
-repeated spaces
-broken lines
-Step 3
+headers footers page numbers repeated spaces broken lines Step 3
 
 Chunk the paper
 
@@ -164,8 +130,7 @@ Limitations
 
 Future Work
 
-References
-Step 5
+References Step 5
 
 Validate JSON
 
@@ -185,59 +150,37 @@ JSON Schema
 
 Example
 
-{
-  "paper_id": "001",
+{ "paper_id": "001",
 
-  "title": "Attention Is All You Need",
+"title": "Attention Is All You Need",
 
-  "authors": [
-    "Ashish Vaswani",
-    "Noam Shazeer"
-  ],
+"authors": [ "Ashish Vaswani", "Noam Shazeer" ],
 
-  "institution": [
-    "Google Brain"
-  ],
+"institution": [ "Google Brain" ],
 
-  "publication_year": 2017,
+"publication_year": 2017,
 
-  "domain": "Natural Language Processing",
+"domain": "Natural Language Processing",
 
-  "keywords": [
-    "Transformer",
-    "Attention",
-    "Neural Networks"
-  ],
+"keywords": [ "Transformer", "Attention", "Neural Networks" ],
 
-  "problem_statement":
-    "Sequence modeling using recurrence is inefficient.",
+"problem_statement": "Sequence modeling using recurrence is inefficient.",
 
-  "methodology":
-    "Transformer architecture",
+"methodology": "Transformer architecture",
 
-  "datasets":[
-      "WMT14 English-German"
-  ],
+"datasets":[ "WMT14 English-German" ],
 
-  "algorithms":[
-      "Transformer"
-  ],
+"algorithms":[ "Transformer" ],
 
-  "evaluation_metrics":[
-      "BLEU"
-  ],
+"evaluation_metrics":[ "BLEU" ],
 
-  "results":"State-of-the-art translation accuracy",
+"results":"State-of-the-art translation accuracy",
 
-  "limitations":"Requires large datasets",
+"limitations":"Requires large datasets",
 
-  "future_work":"Scaling Transformer models",
+"future_work":"Scaling Transformer models",
 
-  "summary":"Introduced attention-only architecture."
-}
-SQLite Tables
-Papers
-id
+"summary":"Introduced attention-only architecture." } SQLite Tables Papers id
 
 title
 
@@ -251,22 +194,13 @@ summary
 
 json
 
-created_at
-Keywords
-paper_id
+created_at Keywords paper_id
 
-keyword
-Datasets
-paper_id
+keyword Datasets paper_id
 
-dataset
-Algorithms
-paper_id
+dataset Algorithms paper_id
 
-algorithm
-UI
-Dashboard
-Upload Paper
+algorithm UI Dashboard Upload Paper
 
 ────────────
 
@@ -290,9 +224,7 @@ Future Work
 
 ────────────
 
-Save
-History
-Previously Uploaded Papers
+Save History Previously Uploaded Papers
 
 Search
 
@@ -302,8 +234,7 @@ Sort
 
 Open
 
-Delete
-Search
+Delete Search
 
 Search by
 
@@ -317,9 +248,7 @@ Algorithm
 
 Dataset
 
-Domain
-Nice Features
-Paper Comparison
+Domain Nice Features Paper Comparison
 
 Upload
 
@@ -337,9 +266,7 @@ Different methodology
 
 Different datasets
 
-Performance comparison
-Knowledge Graph
-Transformer
+Performance comparison Knowledge Graph Transformer
 
 ↓
 
@@ -355,8 +282,7 @@ Paper B
 
 ↓
 
-Paper C
-Local Chat
+Paper C Local Chat
 
 Ask
 
@@ -378,9 +304,7 @@ JSON
 
 CSV
 
-Markdown Summary
-Folder Structure
-paperlens/
+Markdown Summary Folder Structure paperlens/
 
 │
 
@@ -388,53 +312,53 @@ paperlens/
 
 ├── frontend/
 
-│      dashboard.py
+│ dashboard.py
 
-│      upload.py
+│ upload.py
 
-│      search.py
+│ search.py
 
-│      history.py
+│ history.py
 
 │
 
 ├── ingestion/
 
-│      pdf_reader.py
+│ pdf_reader.py
 
-│      parser.py
+│ parser.py
 
 │
 
 ├── processing/
 
-│      cleaner.py
+│ cleaner.py
 
-│      chunker.py
+│ chunker.py
 
 │
 
 ├── ai/
 
-│      prompt.py
+│ prompt.py
 
-│      extractor.py
+│ extractor.py
 
-│      validator.py
+│ validator.py
 
 │
 
 ├── database/
 
-│      sqlite.py
+│ sqlite.py
 
-│      models.py
+│ models.py
 
 │
 
 ├── schemas/
 
-│      paper_schema.py
+│ paper_schema.py
 
 │
 
@@ -446,87 +370,134 @@ paperlens/
 
 │
 
-└── tests/
-Tech Stack
-Component	Tool
-Frontend	Streamlit
-PDF Parsing	PyMuPDF
-OCR (optional)	EasyOCR
-Local LLM	Ollama
-Model	Qwen2.5:3B / Phi-3 Mini
-Database	SQLite
-Semantic Search (optional)	FAISS
-Language	Python
-Deployment	Local / Docker
-Why This Fits the Hackathon
-Hackathon Requirement	Solution
-Offline-first	All processing runs locally; no internet required after setup.
-CPU-first	Uses lightweight quantized local models (e.g., Qwen2.5:3B or Phi-3 Mini) through Ollama.
-Unstructured → Structured	Converts PDF text into a well-defined JSON schema.
-Local Storage	Persists extracted data in SQLite (and optionally FAISS for semantic search).
-Resource Efficiency	Chunk-based processing avoids loading entire documents into the model at once.
-Data Schema Alignment	Consistent JSON schema for every processed paper.
-Extensibility	Can later support scanned PDFs (OCR), audio lectures (Whisper.cpp), or research presentations without redesigning the architecture.
+└── tests/ Tech Stack Component Tool Frontend Streamlit PDF Parsing PyMuPDF OCR
+(optional) EasyOCR Local LLM Ollama Model Qwen2.5:3B / Phi-3 Mini Database
+SQLite Semantic Search (optional) FAISS Language Python Deployment Local /
+Docker Why This Fits the Hackathon Hackathon Requirement Solution Offline-first
+All processing runs locally; no internet required after setup. CPU-first Uses
+lightweight quantized local models (e.g., Qwen2.5:3B or Phi-3 Mini) through
+Ollama. Unstructured → Structured Converts PDF text into a well-defined JSON
+schema. Local Storage Persists extracted data in SQLite (and optionally FAISS
+for semantic search). Resource Efficiency Chunk-based processing avoids loading
+entire documents into the model at once. Data Schema Alignment Consistent JSON
+schema for every processed paper. Extensibility Can later support scanned PDFs
+(OCR), audio lectures (Whisper.cpp), or research presentations without
+redesigning the architecture.
 
 ## Domain Concept Identification
 
-#### Existing Concepts (from codebase)
-- None (Greenfield project, verified via directory listing which only shows markdown files).
+### Existing Concepts (from codebase)
 
-#### New Concepts Required
-- Paper: The core entity representing a research paper, containing metadata like title, authors, domain, publication year, etc.
+- None (Greenfield project, verified via directory listing which only shows
+  markdown files).
+
+### New Concepts Required
+
+- Paper: The core entity representing a research paper, containing metadata like
+  title, authors, domain, publication year, etc.
 - PDF Document: The raw unstructured input file to be parsed.
-- Paper Chunk: Sections of the parsed paper (e.g., Abstract, Introduction, Methodology) to be sent to the LLM.
-- Extraction Result: The structured JSON output from the LLM containing parsed fields.
-- Metadata Nodes: Individual knowledge components such as Keywords, Datasets, and Algorithms associated with a Paper.
+- Paper Chunk: Sections of the parsed paper (e.g., Abstract, Introduction,
+  Methodology) to be sent to the LLM.
+- Extraction Result: The structured JSON output from the LLM containing parsed
+  fields.
+- Metadata Nodes: Individual knowledge components such as Keywords, Datasets,
+  and Algorithms associated with a Paper.
 
-#### Key Business Rules
-- All processing must occur offline, using local AI models (privacy requirement).
-- Papers must be chunked before LLM processing to avoid overwhelming small local models.
-- The system must retry JSON extraction if the output is invalid, and report errors if it repeatedly fails.
-- Extracted JSON data must conform strictly to the defined schema before storage.
+### Key Business Rules
+
+- All processing must occur offline, using local AI models (privacy
+  requirement).
+- Papers must be chunked before LLM processing to avoid overwhelming small local
+  models.
+- The system must retry JSON extraction if the output is invalid, and report
+  errors if it repeatedly fails.
+- Extracted JSON data must conform strictly to the defined schema before
+  storage.
 
 ## Strategic Approach
 
-#### Solution Direction
+### Solution Direction
+
 - The application will be a local Python tool with a Streamlit frontend.
-- PyMuPDF will handle PDF parsing, and the text will be normalized before chunking.
-- Processing will use Ollama for local LLM inference (e.g., Qwen2.5:3B or Phi-3 Mini) with strict JSON prompts.
-- Structured output will be persisted locally in SQLite, with normalized tables for keywords, datasets, and algorithms to support advanced filtering and search.
+- PyMuPDF will handle PDF parsing, and the text will be normalized before
+  chunking.
+- Processing will use Ollama for local LLM inference (e.g., Qwen2.5:3B or Phi-3
+  Mini) with strict JSON prompts.
+- Structured output will be persisted locally in SQLite, with normalized tables
+  for keywords, datasets, and algorithms to support advanced filtering and
+  search.
 
-#### Key Design Decisions
-- **LLM Provider Integration**: Use Ollama API -> Recommendation: Simplifies local model management and fits the offline-first requirement perfectly. Use structured outputs or grammar-based constraints to enforce JSON schema.
-- **Chunking Strategy**: Semantic/section-based chunking vs token-based -> Recommendation: Attempt semantic section-based chunking (Abstract, Methodology) to maintain context, falling back to overlapping token-based chunking if explicit sections are too large or undetectable.
-- **Storage Strategy**: Relational database (SQLite) vs pure JSON store -> Recommendation: SQLite with normalized tables (Keywords, Datasets, Algorithms) to enable efficient multidimensional search and comparisons, as specified in the schema.
-- **Error Handling for LLM**: LLMs might produce malformed JSON -> Recommendation: Implement a retry mechanism with Pydantic for validation. If it fails `n` times, save raw output and flag for manual review.
+### Key Design Decisions
 
-#### Alternatives Considered
-- Cloud-based LLMs (e.g., OpenAI API) -> Rejected because the problem statement explicitly requires offline, confidential processing.
-- Loading the whole paper at once -> Rejected because local small language models have limited context windows and reasoning capabilities.
+- **LLM Provider Integration**: Use Ollama API -> Recommendation: Simplifies
+  local model management and fits the offline-first requirement perfectly. Use
+  structured outputs or grammar-based constraints to enforce JSON schema.
+- **Chunking Strategy**: Semantic/section-based chunking vs token-based ->
+  Recommendation: Attempt semantic section-based chunking (Abstract,
+  Methodology) to maintain context, falling back to overlapping token-based
+  chunking if explicit sections are too large or undetectable.
+- **Storage Strategy**: Relational database (SQLite) vs pure JSON store ->
+  Recommendation: SQLite with normalized tables (Keywords, Datasets, Algorithms)
+  to enable efficient multidimensional search and comparisons, as specified in
+  the schema.
+- **Error Handling for LLM**: LLMs might produce malformed JSON ->
+  Recommendation: Implement a retry mechanism with Pydantic for validation. If
+  it fails `n` times, save raw output and flag for manual review.
+
+### Alternatives Considered
+
+- Cloud-based LLMs (e.g., OpenAI API) -> Rejected because the problem statement
+  explicitly requires offline, confidential processing.
+- Loading the whole paper at once -> Rejected because local small language
+  models have limited context windows and reasoning capabilities.
 
 ## Risk & Gap Analysis
 
-#### Requirement Ambiguities
-- **Section Parsing**: The requirement lists "Split into Abstract, Introduction, Related Work..." but it is notoriously difficult to reliably extract these sections from diverse academic PDF formats due to varied layouts.
-- **JSON Schema Strictness**: It's unclear how the system handles optional fields or missing data if the paper doesn't explicitly mention datasets or algorithms.
-- **Retry Mechanism**: The exact number of retries and the backoff strategy for LLM validation are not specified.
+### Requirement Ambiguities
 
-#### Edge Cases
-- Papers with complex multi-column layouts, figures, and tables disrupting text flow.
+- **Section Parsing**: The requirement lists "Split into Abstract, Introduction,
+  Related Work..." but it is notoriously difficult to reliably extract these
+  sections from diverse academic PDF formats due to varied layouts.
+- **JSON Schema Strictness**: It's unclear how the system handles optional
+  fields or missing data if the paper doesn't explicitly mention datasets or
+  algorithms.
+- **Retry Mechanism**: The exact number of retries and the backoff strategy for
+  LLM validation are not specified.
+
+### Edge Cases
+
+- Papers with complex multi-column layouts, figures, and tables disrupting text
+  flow.
 - Scanned PDFs without OCR (though OCR is marked as "optional" or "future").
-- Very long papers (e.g., 100+ page survey papers) that might take excessively long to process on CPU.
+- Very long papers (e.g., 100+ page survey papers) that might take excessively
+  long to process on CPU.
 
-#### Technical Risks
-- **CPU Performance**: Running a 3B parameter model on CPU might be slow, leading to a poor user experience during ingestion. Mitigation direction: Process papers asynchronously in a background thread and show a progress bar in Streamlit.
-- **LLM Hallucinations/JSON Formatting**: Small models often struggle with complex JSON schema adherence. Mitigation direction: Use models optimized for function calling or constrained generation (e.g., outline strict system prompts and utilize Ollama's format="json" flag).
-- **PDF Extraction Quality**: PyMuPDF can struggle with reading order in complex two-column IEEE/ACM papers. Mitigation direction: Use block-level text extraction to preserve column ordering.
+### Technical Risks
 
-#### Acceptance Criteria Coverage
-| AC# | Description | Addressable? | Gaps/Notes |
-|-----|-------------|--------------|------------|
-| 1 | Extract text from supported PDFs | Yes | IEEE/ACM formats may require complex heuristic parsing |
-| 2 | Clean and chunk paper text | Yes | Semantic chunking is a hard technical challenge |
-| 3 | Use local small LLM to output valid JSON | Yes | Depends on the strictness of the LLM JSON parser |
-| 4 | Store structured data in SQLite | Yes | Normalizing authors arrays into the schema may need a mapping table |
-| 5 | Search and filter via Streamlit UI | Yes | |
-| 6 | Completely offline processing | Yes | Requires user to have Ollama pre-installed |
+- **CPU Performance**: Running a 3B parameter model on CPU might be slow,
+  leading to a poor user experience during ingestion. Mitigation direction:
+  Process papers asynchronously in a background thread and show a progress bar
+  in Streamlit.
+- **LLM Hallucinations/JSON Formatting**: Small models often struggle with
+  complex JSON schema adherence. Mitigation direction: Use models optimized for
+  function calling or constrained generation (e.g., outline strict system
+  prompts and utilize Ollama's format="json" flag).
+- **PDF Extraction Quality**: PyMuPDF can struggle with reading order in complex
+  two-column IEEE/ACM papers. Mitigation direction: Use block-level text
+  extraction to preserve column ordering.
+
+### Acceptance Criteria Coverage
+
+### Requirements List
+
+1. Extract text from supported PDFs (Addressable: Yes)
+   - IEEE/ACM formats may require complex heuristic parsing
+2. Clean and chunk paper text (Addressable: Yes)
+   - Semantic chunking is a hard technical challenge
+3. Use local small LLM to output valid JSON (Addressable: Yes)
+   - Depends on the strictness of the LLM JSON parser
+4. Store structured data in SQLite (Addressable: Yes)
+   - Normalizing authors arrays into the schema may need a mapping table
+5. Search and filter via Streamlit UI (Addressable: Yes)
+6. Completely offline processing (Addressable: Yes)
+   - Requires user to have Ollama pre-installed
