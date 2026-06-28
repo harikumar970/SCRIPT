@@ -1,7 +1,7 @@
+import html
 import json
 import os
-import html
-from typing import Any, Dict, List
+from typing import Any
 
 import pandas as pd
 import streamlit as st
@@ -15,11 +15,10 @@ from frontend.components.ui import (
     render_metric_card,
 )
 
-
 PAGE_SIZE_OPTIONS = [5, 10, 20]
 
 
-def _paper_title(paper: Dict[str, Any]) -> str:
+def _paper_title(paper: dict[str, Any]) -> str:
     return paper.get("title") or paper.get("filename") or "Untitled paper"
 
 
@@ -27,7 +26,7 @@ def _safe(value: object) -> str:
     return html.escape(str(value or ""))
 
 
-def _make_markdown(papers: List[Dict[str, Any]]) -> str:
+def _make_markdown(papers: list[dict[str, Any]]) -> str:
     lines = ["# PaperLens Export", ""]
     for paper in papers:
         lines.extend(
@@ -48,7 +47,7 @@ def _make_markdown(papers: List[Dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
-def _export_dataframe(papers: List[Dict[str, Any]]) -> pd.DataFrame:
+def _export_dataframe(papers: list[dict[str, Any]]) -> pd.DataFrame:
     return pd.DataFrame(
         [
             {
@@ -106,12 +105,12 @@ def _render_dashboard(db: DatabaseManager) -> None:
 
     for start in range(0, len(metric_rows), 5):
         cols = st.columns(5)
-        for col, (label, value, caption) in zip(cols, metric_rows[start : start + 5]):
+        for col, (label, value, caption) in zip(cols, metric_rows[start : start + 5], strict=False):
             with col:
                 render_metric_card(label, value, caption)
 
 
-def _render_exports(results: List[Dict[str, Any]]) -> None:
+def _render_exports(results: list[dict[str, Any]]) -> None:
     if not results:
         return
 
@@ -147,7 +146,7 @@ def _render_exports(results: List[Dict[str, Any]]) -> None:
         )
 
 
-def _render_paper_card(db: DatabaseManager, paper: Dict[str, Any]) -> None:
+def _render_paper_card(db: DatabaseManager, paper: dict[str, Any]) -> None:
     title = _paper_title(paper)
     authors = ", ".join(paper.get("authors", [])) if paper.get("authors") else "Unknown authors"
     summary = paper.get("summary") or "No summary was extracted."
@@ -221,7 +220,9 @@ def _render_paper_card(db: DatabaseManager, paper: Dict[str, Any]) -> None:
                 try:
                     os.unlink(paper["filepath"])
                 except OSError:
-                    st.warning("The database record was deleted, but the PDF file could not be removed.")
+                    st.warning(
+                        "The database record was deleted, but the PDF file could not be removed."
+                    )
             st.toast("Paper deleted.")
             st.rerun()
 

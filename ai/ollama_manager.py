@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Any, Iterable
+from typing import Any
 
 import ollama
-
 
 DEFAULT_MODEL = "qwen2.5:3b"
 
@@ -49,7 +49,11 @@ def detect_ollama_status(configured_model: str = DEFAULT_MODEL) -> OllamaStatus:
 
     try:
         response = ollama.list()
-        raw_models = response.get("models", []) if isinstance(response, dict) else getattr(response, "models", [])
+        raw_models = (
+            response.get("models", [])
+            if isinstance(response, dict)
+            else getattr(response, "models", [])
+        )
         installed_models = _extract_model_names(raw_models)
     except Exception as exc:
         return OllamaStatus(

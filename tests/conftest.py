@@ -1,7 +1,9 @@
-import pytest
 import os
-import sqlite3
+
+import pytest
+
 from database.sqlite import DatabaseManager
+
 
 @pytest.fixture
 def temp_db_path(tmp_path):
@@ -10,6 +12,7 @@ def temp_db_path(tmp_path):
     yield str(db_file)
     if db_file.exists():
         os.remove(db_file)
+
 
 @pytest.fixture
 def db_manager(temp_db_path):

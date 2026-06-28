@@ -1,0 +1,336 @@
+W293 Blank line contains whitespace
+  --> ai/extractor.py:56:1
+   |
+54 |         Extract the required fields from the research paper text below.
+55 |         Your response MUST be a single JSON object with EXACTLY the keys shown in the example.
+56 |         
+   | ^^^^^^^^
+57 |         Example Output Format:
+58 |         {json.dumps(example_json, indent=2)}
+   |
+help: Remove whitespace from blank line
+
+W293 Blank line contains whitespace
+  --> ai/extractor.py:59:1
+   |
+57 |         Example Output Format:
+58 |         {json.dumps(example_json, indent=2)}
+59 |         
+   | ^^^^^^^^
+60 |         Research Paper Text:
+61 |         ---
+   |
+help: Remove whitespace from blank line
+
+W291 Trailing whitespace
+  --> ai/extractor.py:62:23
+   |
+60 |         Research Paper Text:
+61 |         ---
+62 |         {text[:12000]} 
+   |                       ^
+63 |         ---
+64 |         """
+   |
+help: Remove trailing whitespace
+
+B007 Loop control variable `attempt` may not be used within loop body
+  --> ai/extractor.py:74:13
+   |
+72 |         ]
+73 |
+74 |         for attempt in range(max_retries):
+   |             ^^^^^^^
+75 |             try:
+76 |                 response = ollama.chat(
+   |
+help: Rename unused `attempt` to `_attempt`
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+  --> database/sqlite.py:91:13
+   |
+89 |                 conn.commit()
+90 |         except sqlite3.Error as e:
+91 |             raise DatabaseError(f"Failed to initialize schema: {e}")
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+92 |
+93 |     def create_paper_record(self, filename: str, filepath: str | None = None) -> str:
+   |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:120:13
+    |
+118 |             return paper_id
+119 |         except sqlite3.Error as e:
+120 |             raise DatabaseError(f"Failed to create paper record: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+121 |
+122 |     def update_paper_error(self, paper_id: str, error_message: str) -> None:
+    |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:141:13
+    |
+139 |                 conn.commit()
+140 |         except sqlite3.Error as e:
+141 |             raise DatabaseError(f"Failed to update paper error: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+142 |
+143 |     def update_paper_filepath(self, paper_id: str, filepath: str) -> None:
+    |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:152:13
+    |
+150 |                 conn.commit()
+151 |         except sqlite3.Error as e:
+152 |             raise DatabaseError(f"Failed to update paper file path: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+153 |
+154 |     def update_paper_success(self, paper_id: str, paper_data: dict[str, Any]) -> None:
+    |
+
+W291 Trailing whitespace
+   --> database/sqlite.py:174:34
+    |
+172 |                 cursor.execute(
+173 |                     """
+174 |                     UPDATE Papers 
+    |                                  ^
+175 |                     SET title = ?, authors = ?, year = ?, research_domain = ?, 
+176 |                         abstract = ?, summary = ?, dataset = ?, algorithm = ?,
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:175:79
+    |
+173 |                     """
+174 |                     UPDATE Papers 
+175 |                     SET title = ?, authors = ?, year = ?, research_domain = ?, 
+    |                                                                               ^
+176 |                         abstract = ?, summary = ?, dataset = ?, algorithm = ?,
+177 |                         methodology = ?,
+    |
+help: Remove trailing whitespace
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:201:13
+    |
+199 |                 conn.commit()
+200 |         except sqlite3.Error as e:
+201 |             raise DatabaseError(f"Failed to save paper: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+202 |
+203 |     def delete_paper(self, paper_id: str) -> None:
+    |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:216:13
+    |
+214 |                 conn.commit()
+215 |         except sqlite3.Error as e:
+216 |             raise DatabaseError(f"Failed to delete paper: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+217 |
+218 |     def set_paper_flag(self, paper_id: str, flag_name: str, enabled: bool) -> None:
+    |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:233:13
+    |
+231 |                 conn.commit()
+232 |         except sqlite3.Error as e:
+233 |             raise DatabaseError(f"Failed to update paper flag: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+234 |
+235 |     def get_dashboard_stats(self) -> dict[str, Any]:
+    |
+
+W291 Trailing whitespace
+   --> database/sqlite.py:325:103
+    |
+323 |                 cursor.execute(
+324 |                     """
+325 |                     SELECT id, filename, filepath, status, createdAt, title, errorMessage, jsonContent 
+    |                                                                                                       ^
+326 |                     FROM Papers 
+327 |                     ORDER BY createdAt DESC LIMIT ?
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:326:32
+    |
+324 |                     """
+325 |                     SELECT id, filename, filepath, status, createdAt, title, errorMessage, jsonContent 
+326 |                     FROM Papers 
+    |                                ^
+327 |                     ORDER BY createdAt DESC LIMIT ?
+328 |                 """,
+    |
+help: Remove trailing whitespace
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:333:13
+    |
+331 |                 return [dict(row) for row in cursor.fetchall()]
+332 |         except sqlite3.Error as e:
+333 |             raise DatabaseError(f"Failed to fetch recent papers: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+334 |
+335 |     def get_filter_options(self) -> dict[str, list[str]]:
+    |
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:358:13
+    |
+356 |                     options[key] = [str(row[0]) for row in cursor.fetchall()]
+357 |         except sqlite3.Error as e:
+358 |             raise DatabaseError(f"Failed to fetch filter options: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+359 |         return options
+    |
+
+W291 Trailing whitespace
+   --> database/sqlite.py:401:41
+    |
+399 |                 cursor.execute(
+400 |                     f"""
+401 |                     SELECT * FROM Papers 
+    |                                         ^
+402 |                     WHERE UPPER(status) = 'COMPLETED' AND (
+403 |                         title LIKE ? OR 
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:403:40
+    |
+401 |                     SELECT * FROM Papers 
+402 |                     WHERE UPPER(status) = 'COMPLETED' AND (
+403 |                         title LIKE ? OR 
+    |                                        ^
+404 |                         filename LIKE ? OR 
+405 |                         authors LIKE ? OR 
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:404:43
+    |
+402 |                     WHERE UPPER(status) = 'COMPLETED' AND (
+403 |                         title LIKE ? OR 
+404 |                         filename LIKE ? OR 
+    |                                           ^
+405 |                         authors LIKE ? OR 
+406 |                         keywords LIKE ? OR 
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:405:42
+    |
+403 |                         title LIKE ? OR 
+404 |                         filename LIKE ? OR 
+405 |                         authors LIKE ? OR 
+    |                                          ^
+406 |                         keywords LIKE ? OR 
+407 |                         research_domain LIKE ? OR 
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:406:43
+    |
+404 |                         filename LIKE ? OR 
+405 |                         authors LIKE ? OR 
+406 |                         keywords LIKE ? OR 
+    |                                           ^
+407 |                         research_domain LIKE ? OR 
+408 |                         dataset LIKE ? OR 
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:407:50
+    |
+405 |                         authors LIKE ? OR 
+406 |                         keywords LIKE ? OR 
+407 |                         research_domain LIKE ? OR 
+    |                                                  ^
+408 |                         dataset LIKE ? OR 
+409 |                         algorithm LIKE ? OR 
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:408:42
+    |
+406 |                         keywords LIKE ? OR 
+407 |                         research_domain LIKE ? OR 
+408 |                         dataset LIKE ? OR 
+    |                                          ^
+409 |                         algorithm LIKE ? OR 
+410 |                         summary LIKE ?
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:409:44
+    |
+407 |                         research_domain LIKE ? OR 
+408 |                         dataset LIKE ? OR 
+409 |                         algorithm LIKE ? OR 
+    |                                            ^
+410 |                         summary LIKE ?
+411 |                     )
+    |
+help: Remove trailing whitespace
+
+W291 Trailing whitespace
+   --> database/sqlite.py:413:29
+    |
+411 |                     )
+412 |                     {filters}
+413 |                     ORDER BY 
+    |                             ^
+414 |                         (title LIKE ?) DESC,
+415 |                         (filename LIKE ?) DESC,
+    |
+help: Remove trailing whitespace
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+   --> database/sqlite.py:439:13
+    |
+438 |         except sqlite3.Error as e:
+439 |             raise DatabaseError(f"Failed to search papers: {e}")
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+440 |
+441 |     @staticmethod
+    |
+
+B905 `zip()` without an explicit `strict=` parameter
+   --> frontend/search.py:108:45
+    |
+106 |     for start in range(0, len(metric_rows), 5):
+107 |         cols = st.columns(5)
+108 |         for col, (label, value, caption) in zip(cols, metric_rows[start : start + 5]):
+    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+109 |             with col:
+110 |                 render_metric_card(label, value, caption)
+    |
+help: Add explicit value for parameter `strict=`
+
+B904 Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling
+  --> ingestion/pdf_reader.py:56:13
+   |
+55 |         except Exception as e:
+56 |             raise PDFExtractionError(f"Failed to extract text from {file_path}: {e}")
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+57 |
+58 |     @staticmethod
+   |
+
+Found 29 errors.
+No fixes available (17 hidden fixes can be enabled with the `--unsafe-fixes` option).

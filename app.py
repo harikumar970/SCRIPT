@@ -1,24 +1,21 @@
-import streamlit as st
 import os
 import sys
-from typing import Any
 from dataclasses import replace
+from typing import Any
+
+import streamlit as st
 
 # Ensure imports work regardless of where the script is run from
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
+from ai.ollama_manager import DEFAULT_MODEL, detect_ollama_status
 from database.sqlite import DatabaseManager
-from ai.ollama_manager import DEFAULT_MODEL, detect_ollama_status, OllamaStatus
-from frontend.upload import render_upload_section
 from frontend.search import render_search_section
 from frontend.styles.theme import inject_global_styles
+from frontend.upload import render_upload_section
 
 # Page config
-st.set_page_config(
-    page_title="PaperLens Offline",
-    page_icon="📚",
-    layout="wide"
-)
+st.set_page_config(page_title="PaperLens Offline", page_icon="📚", layout="wide")
 
 if "theme_name" not in st.session_state:
     st.session_state.theme_name = "Dark"
@@ -39,6 +36,7 @@ st.sidebar.markdown(
     """,
     unsafe_allow_html=True,
 )
+
 
 @st.cache_data(ttl=15)
 def get_ollama_status() -> Any:
@@ -103,13 +101,17 @@ if ollama_status.is_running and not ollama_status.has_models:
     st.sidebar.info("Install a local model with `ollama pull llama3`, then click Refresh Models.")
 
 # Navigation
-page = st.sidebar.radio("Navigation", ["Upload Paper", "Search Library"], label_visibility="collapsed")
+page = st.sidebar.radio(
+    "Navigation", ["Upload Paper", "Search Library"], label_visibility="collapsed"
+)
+
 
 # Initialize Database
 @st.cache_resource
 def get_database() -> DatabaseManager:
     """Initialize and return a cached DatabaseManager instance."""
     return DatabaseManager("paperlens.db")
+
 
 db = get_database()
 

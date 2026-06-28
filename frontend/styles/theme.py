@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import streamlit as st
 
-
 THEME_COLORS = {
     "Dark": {
         "bg": "#0b1020",
