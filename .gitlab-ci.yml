@@ -135,5 +135,6 @@ docker_build:
 # ==============================================================================
 pre_commit_checks:
   stage: pre_commit
+  image: python:3.13
   script:
     - pre-commit run --all-files
