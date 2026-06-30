@@ -66,6 +66,10 @@ def inject_global_styles(theme_name: str) -> None:
                 linear-gradient(135deg, var(--pl-bg), var(--pl-bg));
         }}
 
+        [data-testid="stHeader"] {{
+            background-color: transparent;
+        }}
+
         [data-testid="stSidebar"] {{
             background: linear-gradient(180deg, var(--pl-panel-strong), var(--pl-panel));
             border-right: 1px solid var(--pl-border);
