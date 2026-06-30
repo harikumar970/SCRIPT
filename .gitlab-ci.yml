@@ -126,16 +126,10 @@ build_wheel:
 # ==============================================================================
 docker_build:
   stage: docker
-  image: docker:24.0.5
-  services:
-    - docker:24.0.5-dind
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
   before_script: []
   script:
+    - docker version
     - docker build -t paperlens-offline .
-
 # ==============================================================================
 # Pre-commit
 # ==============================================================================
