@@ -102,7 +102,7 @@ pip_audit:
 # ==============================================================================
 markdown_lint:
   stage: docs
-  image: node:18-alpine
+  image: node:alpine
   before_script: []
   script:
     - npm install markdownlint-cli
