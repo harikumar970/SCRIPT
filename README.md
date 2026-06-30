@@ -19,7 +19,9 @@ An offline AI-powered research paper analyzer that extracts structured knowledge
 
 ## 🚀 Overview
 
-Researchers and students spend significant time reading lengthy research papers to identify key information such as objectives, methodology, datasets, results, limitations, and future work. Most existing AI assistants require an internet connection and upload sensitive research documents to cloud services, making them unsuitable for confidential or offline environments.
+Researchers and students spend significant time reading lengthy research papers to identify key information such as objectives, methodology,
+datasets, results, limitations, and future work. Most existing AI assistants require an internet connection and upload sensitive research documents
+to cloud services, making them unsuitable for confidential or offline environments.
 
 PaperLens provides an **offline-first, CPU-optimized solution** that transforms research papers into structured, searchable data entirely on the user's local device.
 
@@ -114,7 +116,8 @@ PaperLens is optimized for parsing and extracting data from:
 1. **Upload PDF**: The user uploads an academic PDF via the Streamlit UI.
 2. **Extract & Clean**: The system extracts text blocks and normalizes them, removing irrelevant headers/footers.
 3. **Chunk**: Text is split into coherent semantic sections to avoid overwhelming the local model.
-4. **Extract (LLM)**: An Ollama-powered local model processes the chunks with strict prompts to output structured JSON (Title, Authors, Methodology, Results, Datasets, etc.).
+4. **Extract (LLM)**: An Ollama-powered local model processes the chunks with strict prompts to output structured JSON (Title, Authors,
+   Methodology, Results, Datasets, etc.).
 5. **Validate & Store**: The JSON is validated against a Pydantic schema and saved relationally in SQLite.
 6. **Search & Visualize**: Users can explore their library, filter by domain/year/algorithm, and compare papers.
 
@@ -192,18 +195,23 @@ All processing continues without internet!
 ## 📸 Screenshots
 
 ### Home
+
 *[Placeholder for Home Screenshot]*
 
 ### Upload
+
 *[Placeholder for Upload Screenshot]*
 
 ### Search
+
 *[Placeholder for Search Screenshot]*
 
 ### Structured Output
+
 *[Placeholder for Structured Output Screenshot]*
 
 ### Analytics
+
 *[Placeholder for Analytics Screenshot]*
 
 ## 💡 Future Enhancements

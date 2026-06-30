@@ -3,6 +3,10 @@
 .dockerignore
 .venv
 venv
+node_modules
+build
+dist
+*.egg-info
 __pycache__
 *.pyc
 .idea
