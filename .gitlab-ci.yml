@@ -7,7 +7,6 @@ variables:
 cache:
   paths:
     - .cache/pip
-    - .venv/
 
 stages:
   - format
@@ -107,7 +106,7 @@ markdown_lint:
   before_script: []
   script:
     - npm install markdownlint-cli
-    - npx markdownlint-cli '**/*.md' --ignore node_modules
+    - npx markdownlint-cli '**/*.md' --ignore node_modules --ignore .venv --ignore build --ignore dist
 
 # ==============================================================================
 # Package

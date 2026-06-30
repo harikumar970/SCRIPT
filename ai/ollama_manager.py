@@ -9,6 +9,7 @@ from typing import Any
 import ollama
 
 DEFAULT_MODEL = "qwen2.5:3b"
+OLLAMA_REQUEST_TIMEOUT_SECONDS = 5.0
 
 
 @dataclass(frozen=True)
@@ -48,7 +49,8 @@ def detect_ollama_status(configured_model: str = DEFAULT_MODEL) -> OllamaStatus:
     """Query local Ollama and choose a safe installed model."""
 
     try:
-        response = ollama.list()
+        client = ollama.Client(timeout=OLLAMA_REQUEST_TIMEOUT_SECONDS)
+        response = client.list()
         raw_models = (
             response.get("models", [])
             if isinstance(response, dict)

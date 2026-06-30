@@ -8,10 +8,13 @@ from database.sqlite import DatabaseManager
 from frontend.components.ui import render_empty_state, render_hero, status_badge
 from processing.worker import start_background_job
 
-# Ensure uploads directory exists
 UPLOAD_DIR = "uploads"
-if not os.path.exists(UPLOAD_DIR):
-    os.makedirs(UPLOAD_DIR)
+
+
+def ensure_upload_dir() -> None:
+    """Create the upload directory only when a file is being saved."""
+
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 
 def render_upload_section(
@@ -73,6 +76,7 @@ def render_upload_section(
                 paper_id = db.create_paper_record(filename)
 
                 # 2. Save file permanently for background worker
+                ensure_upload_dir()
                 file_path = os.path.join(UPLOAD_DIR, f"{paper_id}.pdf")
                 with open(file_path, "wb") as f:
                     f.write(uploaded_file.getvalue())

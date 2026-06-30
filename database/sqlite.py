@@ -36,7 +36,8 @@ class DatabaseManager:
                 cursor = conn.cursor()
 
                 # Create Papers table
-                cursor.execute("""
+                cursor.execute(
+                    """
                     CREATE TABLE IF NOT EXISTS Papers (
                         id TEXT PRIMARY KEY,
                         title TEXT,
@@ -47,7 +48,8 @@ class DatabaseManager:
                         jsonContent TEXT,
                         createdAt TEXT
                     )
-                """)
+                """
+                )
 
                 # Migrations
                 cursor.execute("PRAGMA table_info(Papers)")
@@ -356,14 +358,16 @@ class DatabaseManager:
                     ("algorithms", "algorithm"),
                     ("datasets", "dataset"),
                 ):
-                    cursor.execute(f"""
+                    cursor.execute(
+                        f"""
                         SELECT DISTINCT {column}
                         FROM Papers
                         WHERE UPPER(status) = 'COMPLETED'
                           AND {column} IS NOT NULL
                           AND TRIM({column}) != ''
                         ORDER BY {column}
-                        """)  # nosec B608
+                        """
+                    )  # nosec B608
                     options[key] = [str(row[0]) for row in cursor.fetchall()]
         except sqlite3.Error as e:
             raise DatabaseError(f"Failed to fetch filter options: {e}") from e
